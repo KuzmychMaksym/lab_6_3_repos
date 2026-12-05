@@ -19,11 +19,26 @@ namespace UnitTest1
 
 			double expectedArray[Size] = { 8.3, 6.1, 2.5, 2.5, 1.3 };
 
-			Sort(b, doubleArraySize);
+			Sort<double>(b, doubleArraySize);
 			for (int i = 0; i < Size; i++) {
 				Assert::AreEqual(expectedArray[i], b[i]);
-
 			};
-		};
+		}
+
+		TEST_METHOD(TestMethod2)
+		{
+			const int intArraySize = 5;
+			int b[intArraySize] = { 6, 37, 9, 14, 58 };
+
+			const int Size = 5;
+
+			int expectedArray[Size] = { 58, 37, 14, 9, 6 };
+
+			Sort(b, intArraySize);
+			for (int i = 0; i < Size; i++) {
+				Assert::AreEqual(expectedArray[i], b[i]);
+			};
+		}
 	};
+
 }
